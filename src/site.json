@@ -1,0 +1,130 @@
+{
+  "name": "Presence Pro",
+  "domain": "presencepro.co.uk",
+  "url": "https://presencepro.co.uk",
+  "app_url": "https://hotel-ai-audit.onrender.com",
+  "form_endpoint": "",
+  "contact": {
+    "email": "hello@presencepro.co.uk"
+  },
+  "operator": {
+    "name": "",
+    "company_number": "",
+    "vat_number": "",
+    "address": ""
+  },
+  "stripe": {
+    "portal_url": "",
+    "links": {
+      "single": {
+        "monthly": "",
+        "annual": ""
+      },
+      "portfolio": {
+        "monthly": "",
+        "annual": ""
+      }
+    },
+    "prices": {
+      "single": {
+        "monthly": "price_1UYl7l2WcAnvpfpq5Hep0LSM",
+        "annual": "price_1UYl992WcAnvpfpqbkr9e6R8"
+      },
+      "portfolio": {
+        "monthly": "price_1UYlBc2WcAnvpfpqPKC26Kj9"
+      }
+    },
+    "checkout": true
+  },
+  "plans": [
+    {
+      "id": "single",
+      "name": "Single Hotel",
+      "monthly": 99,
+      "annual": 990,
+      "per_hotel": true,
+      "for": "A dashboard for your hotel: visibility, competitors, tracked actions and progress over time.",
+      "features": [
+        "Your hotel dashboard: what AI says about it, who gets named instead, and what to fix first",
+        "Action tracking: see what you have done and what is still open",
+        "Competitor intelligence: which comparable hotels are named, and the pages the assistant cited",
+        "Website and external-presence analysis, with the evidence behind each finding",
+        "Prioritised recommendations, ranked by risk and effort",
+        "Progress over time, so you can see what moved",
+        "Your own questions tested, and your review export analysed",
+        "Pull a report from your dashboard whenever you need one",
+        "Email support"
+      ]
+    },
+    {
+      "id": "portfolio",
+      "name": "Portfolio",
+      "monthly": 79,
+      "annual": null,
+      "per_hotel": true,
+      "min_hotels": 5,
+      "max_hotels": 49,
+      "highlight": true,
+      "tiers": [
+        {
+          "from": 5,
+          "to": 19,
+          "price": 79
+        },
+        {
+          "from": 20,
+          "to": 49,
+          "price": 69
+        }
+      ],
+      "for": "For groups: everything in Single Hotel, with access to every hotel and analytics to see how each one is doing, priced per hotel.",
+      "features": [
+        "Everything in Single Hotel, for every hotel",
+        "One login for every hotel, with each hotel's score, trends and AI visibility side by side",
+        "Analytics on how each hotel is doing: which need attention, and which are improving",
+        "Actions tracked hotel by hotel: how many are done, and how many are still open",
+        "Priority email support"
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "custom": true,
+      "min_hotels": 50,
+      "for": "For 50 or more hotels, with a tailored quotation.",
+      "features": [
+        "Everything in Portfolio",
+        "Options available for discussion: portfolio-wide analytics, centralised dashboards, cross-property benchmarking, consolidated billing, custom analytics, additional account support and tailored implementation arrangements"
+      ]
+    }
+  ],
+  "form_key": "8c752aa7-4ddb-49f8-93cc-1c06a48d5bad",
+  "founding": {
+    "price": 49.99,
+    "months": 12,
+    "places": 10,
+    "coupon": "founding-hotel",
+    "headline": "Join early. Pay half price for your first year.",
+    "message": "Early joiners get the complete Presence Pro platform for £49.99 a month for their first 12 months, instead of £99. In return, you help shape what we build next.",
+    "benefits": [
+      "The complete platform, with a dashboard for your hotel",
+      "A monthly GEO assessment of your hotel",
+      "AI recommendation visibility, sampled each month",
+      "Competitor intelligence: who is named instead of you, and why",
+      "Website and external-presence analysis",
+      "Prioritised recommendations, ranked by risk and effort",
+      "Historical performance tracking, building up month by month from your first check",
+      "£49.99 a month for your first 12 months, instead of £99"
+    ],
+    "asks": [
+      "Occasional feedback on the dashboard and the platform",
+      "Periodic product-feedback discussions",
+      "Help us understand which recommendations you find most useful",
+      "Permission to use your results, anonymised, to improve the platform",
+      "Consider (never required) sharing a testimonial or case study, which would only ever happen with your separate, explicit approval"
+    ]
+  },
+  "analytics": {
+    "cloudflare_token": "2c21e90a758a46b184948bcbd05d52a3"
+  }
+}

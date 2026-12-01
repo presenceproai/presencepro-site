@@ -1,0 +1,53 @@
+/* Presence Pro: pieces that every page needs whatever the colour scheme (the early-joiner bar, the sample report's supporting list). */
+
+/* early-joiner bar across the top of every page (it sits inside the fixed header, so it moves with it) */
+:root { --promo: 38px; }
+body { padding-top: var(--promo); }
+.promo { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: var(--promo); padding: 4px 16px; background: linear-gradient(90deg, #b88a38, #e0bd78 50%, #b88a38); color: #1a1405; text-decoration: none; font-size: .86rem; line-height: 1.25; text-align: center; }
+.promo b { font-weight: 700; }
+.promo u { text-decoration: none; font-weight: 700; background: #1a1405; color: #f3e1b4; padding: 4px 12px; border-radius: 99px; white-space: nowrap; transition: background .25s; }
+.promo:hover u { background: #000; }
+.promo .ps { display: none; }
+.banner { top: calc(68px + var(--promo)); }
+@media (max-width: 760px) {
+  .promo .pl { display: none; } .promo .ps { display: inline; } .promo { font-size: .82rem; gap: 10px; }
+  .links { inset: calc(68px + var(--promo)) 0 auto 0; } .banner { top: calc(68px + var(--promo)); }
+}
+
+/* sample report: supporting findings */
+.sup-h { font-size: 1.15rem; margin: 34px 0 6px; color: var(--ink); }
+.sup { list-style: none; padding: 0; margin: 0; }
+.sup li { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); font-size: .94rem; color: var(--muted); } .sup li:first-child { border-top: 0; }
+.sup li b { color: var(--text); font-weight: 600; } .sup .pill { flex: none; margin-top: 2px; }
+
+/* readable links and numbers on ivory */
+.callout a, .rep-sec a { color: var(--gold-d); }
+.steps3 li b { color: #1a1405; }
+
+/* guides: code examples and wide tables never push the page sideways */
+.article pre { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: .8rem; line-height: 1.5; margin: 16px 0 24px; }
+.article pre code { background: none; padding: 0; white-space: pre; }
+.article td code, .article li code, .article p code { overflow-wrap: anywhere; }
+
+/* Solutions menu */
+.dd { position: relative; }
+.dd::after { content: ""; position: absolute; left: -10px; right: -10px; top: 100%; height: 16px; }
+.dd-b { background: none; border: 0; padding: 0; font: inherit; font-size: .93rem; font-weight: 500; color: #3a4660; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.dd-b:hover, .dd:focus-within .dd-b { color: var(--ink); }
+.dd-m { display: none; position: absolute; top: calc(100% + 14px); left: -16px; min-width: 214px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 44px -20px rgba(20,33,58,.45); z-index: 60; }
+.dd:hover .dd-m, .dd:focus-within .dd-m { display: block; }
+.dd-m a { display: block; padding: 10px 12px; border-radius: 8px; color: var(--ink) !important; font-weight: 500; }
+.dd-m a:hover { background: var(--paper-2); }
+@media (max-width: 760px) {
+  .dd-b { display: none; } .dd::after { display: none; }
+  .dd-m { display: block; position: static; min-width: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+  .dd-m a { padding: 15px 0 15px 16px; border-radius: 0; font-size: 1.05rem; }
+}
+
+/* very small phones (320px) */
+@media (max-width: 760px) { .plans, .plans > * { min-width: 0; } .plans { grid-template-columns: minmax(0, 1fr); } .plan { max-width: 100%; overflow-wrap: anywhere; } }
+@media (max-width: 760px) { .plans3, .kv { grid-template-columns: minmax(0, 1fr); } .plans3 > *, .kv > * { min-width: 0; } .plans3 .plan { padding: 28px 22px; } }
+
+/* phone menu: taller than the screen on short phones, so it scrolls; solid background */
+@media (max-width: 760px) { .links { max-height: calc(100vh - 68px - var(--promo)); max-height: calc(100dvh - 68px - var(--promo)); overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fbf8f1 !important; } .links a { padding-top: 13px; padding-bottom: 13px; } .dd-m a { padding-top: 12px; padding-bottom: 12px; } }
+@media (max-width: 760px) { body:has(.nav.menu-open) .chat-fab { display: none; } }
