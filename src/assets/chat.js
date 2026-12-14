@@ -16,7 +16,8 @@
   }).join("; ");
   var founding = cfg.FOUNDING ? " Early joiners get " + money(num(cfg.FOUNDING.price)) + " a month for their first " + cfg.FOUNDING.months + " months: /founding.html." : "";
   var QUICK = [
-    { q: "What do you check?", a: "We check three things for your hotel: whether your own website answers the questions guests ask, what an AI assistant says when travellers ask where to stay (and who it names instead), and where your hotel is listed across booking sites, maps and the press. You get a plain-English plan of what to fix first. There's more on the What we do page: /what-we-do.html" },
+    { q: "Is it for clinics and schools?", a: "Presence Pro runs end to end for hotels today, and we are opening it to private clinics and to private and international schools with early customers. The free snapshot is open to all three: for clinics and schools it starts with what AI can read about you on your website and public sources. See /industries/healthcare.html and /industries/education.html" },
+    { q: "What do you check?", a: "For a hotel we check three things: whether your own website answers the questions guests ask, what an AI assistant says when travellers ask where to stay (and who it names instead), and where your hotel is listed across booking sites, maps and the press. You get a plain-English plan of what to fix first. That's the platform as it runs today; clinics and schools follow the same method. There's more on the What we do page: /what-we-do.html" },
     { q: "How much does it cost?", a: "Prices exclude VAT. " + plans + "." + founding + " Details: /pricing.html" },
     { q: "How do I pay or cancel?", a: "You pay by card through Stripe, so we never see your card details. It's a monthly subscription you can cancel any time; it ends at the close of the period you've paid for. For anything about billing, email " + (cfg.EMAIL || "us") + "." }
   ];
@@ -25,7 +26,7 @@
   var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 
   function linkify(node, text) {
-    var re = /(\/[a-z-]+\.html|https?:\/\/[^\s]+|[\w.+-]+@[\w-]+\.[\w.-]+)/g, last = 0, m;
+    var re = /(\/[a-z\/-]+\.html|https?:\/\/[^\s]+|[\w.+-]+@[\w-]+\.[\w.-]+)/g, last = 0, m;
     while ((m = re.exec(text))) {
       node.appendChild(document.createTextNode(text.slice(last, m.index)));
       var raw = m[0].replace(/[.,;:)]+$/, ""), a = el("a", "", raw);

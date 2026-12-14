@@ -266,7 +266,7 @@ def runtime_config(site):
 
 
 def nav_marks(slug):
-    return {f"cur_{k}": (' aria-current="page"' if k == slug else "") for k in ("what", "sample", "guides", "pricing", "about", "contact")}
+    return {f"cur_{k}": (' aria-current="page"' if k == slug else "") for k in ("what", "sample", "guides", "pricing", "about", "contact", "industries")}
 
 
 def build(dev=False):
@@ -303,8 +303,9 @@ def build(dev=False):
                                    "canonical": canonical, "robots_meta": '<meta name="robots" content="noindex, nofollow">' if noindex else "",
                                    "og_image": (f'<meta property="og:image" content="{site["url"]}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site["url"]}/og.png">' if has_og else '<meta name="twitter:card" content="summary">'),
                                    "body_class": meta.get("body", ""),
-                                   "page_css": ('<link rel="stylesheet" href="/' + meta["css"] + '">') if meta.get("css") else "",
-                                   "page_js": ('<script src="/' + meta["js"] + '" defer></script>') if meta.get("js") else ""})
+                                   "page_css": "".join('<link rel="stylesheet" href="/' + c.strip() + '">' for c in meta.get("css", "").split(",") if c.strip()),
+                                   "page_js": "".join('<script src="/' + j.strip() + '" defer></script>' for j in meta.get("js", "").split(",") if j.strip())})
+        os.makedirs(os.path.dirname(os.path.join(OUT, out_name)), exist_ok=True)   # pages may live in a folder (path: industries/healthcare.html)
         with open(os.path.join(OUT, out_name), "w", encoding="utf8", newline="\n") as f:
             f.write(page)
         pages.append(out_name)
@@ -314,7 +315,7 @@ def build(dev=False):
     with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in sitemap) + "</urlset>\n")
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf8") as f:
-        f.write("# Presence Pro helps hotels be readable to AI search, so its own site welcomes AI crawlers.\nUser-agent: *\nAllow: /\n\nSitemap: " + site["url"] + "/sitemap.xml\n")
+        f.write("# Presence Pro helps businesses be readable to AI search, so its own site welcomes AI crawlers.\nUser-agent: *\nAllow: /\n\nSitemap: " + site["url"] + "/sitemap.xml\n")
     with open(os.path.join(OUT, "CNAME"), "w", encoding="utf8") as f:
         f.write(site["domain"] + "\n")
     with open(os.path.join(OUT, "config.js"), "w", encoding="utf8") as f:

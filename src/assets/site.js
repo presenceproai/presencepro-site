@@ -275,22 +275,29 @@
   if (!form) return;
   var cfg = window.PP || {}, msg = document.getElementById("snapMsg");
   var say = function (kind, text) { msg.className = "msg " + kind; msg.textContent = text; };
+  // a link such as /snapshot.html?sector=healthcare opens the form with that industry chosen
+  try {
+    var want = (new URLSearchParams(window.location.search).get("sector") || "").toLowerCase();
+    var known = { hospitality: "Hospitality", healthcare: "Private healthcare", education: "Private or international education" };
+    var pick = form.querySelector("select[name=sector]");
+    if (pick && known[want]) pick.value = known[want];
+  } catch (err) { /* older browsers: the form still works, with the default industry */ }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var d = new FormData(form);
     if (d.get("company")) { say("ok", "Thanks, we'll be in touch."); return; }
     var email = String(d.get("email") || "").trim();
-    var need = ["hotel", "website"].every(function (k) { return String(d.get(k) || "").trim(); });
-    if (!need || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say("err", "Please add your hotel's name and website, and your email."); return; }
-    var hotel = String(d.get("hotel")).trim();
+    var need = ["business", "website"].every(function (k) { return String(d.get(k) || "").trim(); });
+    if (!need || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say("err", "Please add your business's name and website, and your email."); return; }
+    var hotel = String(d.get("business")).trim();     // the business name (a hotel, clinic or school)
     if (cfg.FORM_ENDPOINT && window.PPsend) {
       var btn = form.querySelector("button[type=submit]"); btn.disabled = true;
-      window.PPsend(d, "Presence Pro snapshot request: " + hotel)
+      window.PPsend(d, "Presence Pro snapshot request: " + hotel + (d.get("sector") ? " (" + d.get("sector") + ")" : ""))
         .then(function () { form.reset(); say("ok", "Thanks. We'll email your snapshot to " + email + "."); })
-        .catch(function () { say("err", "Sorry, that didn't send. Please email " + cfg.EMAIL + " with your hotel's name and website."); })
+        .catch(function () { say("err", "Sorry, that didn't send. Please email " + cfg.EMAIL + " with your business's name and website."); })
         .then(function () { btn.disabled = false; });
     } else {
-      var body = "Name: " + (d.get("name") || "") + "\nEmail: " + email + "\nHotel: " + hotel + "\nTown or city: " + (d.get("city") || "") + "\nWebsite: " + d.get("website");
+      var body = "Name: " + (d.get("name") || "") + "\nEmail: " + email + "\nBusiness: " + hotel + "\nIndustry: " + (d.get("sector") || "") + "\nTown or city: " + (d.get("city") || "") + "\nWebsite: " + d.get("website");
       window.location.href = "mailto:" + cfg.EMAIL + "?subject=" + encodeURIComponent("Presence Pro snapshot request: " + hotel) + "&body=" + encodeURIComponent(body);
       say("ok", "Your email app should open with your request ready to send.");
     }

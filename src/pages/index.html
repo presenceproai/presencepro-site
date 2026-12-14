@@ -1,220 +1,155 @@
 ---
-title: Presence Pro for hotels: see how AI describes your hotel
-description: Presence Pro is a UK dashboard for hotels. See which hotels AI recommends instead of yours, which pages it relied on, and what to fix first. A dashboard for your hotel, and a portfolio dashboard for groups.
+title: Presence Pro: AI search visibility for hotels, clinics and schools
+description: See how AI assistants compare and recommend your business, where competitors are chosen instead, and what to fix first. For hotels, private clinics and schools.
 body: home
-css: home.css
-js: home.js
+css: home.css, landing.css, platform.css
+js: platform.js
 ---
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"{{ url }}/#org","name":"Presence Pro","alternateName":["Presence Pro for hotels","Presence Pro AI visibility for hotels"],"url":"{{ url }}","logo":"{{ url }}/icon-512.png","email":"{{ contact.email }}","description":"Presence Pro is a UK company that helps hotels see how AI assistants describe them and what to fix first.","disambiguatingDescription":"AI visibility dashboard for hotels, hotel groups and hospitality agencies. Not workforce, attendance or identity-verification software.","slogan":"See how AI assistants describe your hotel","areaServed":{"@type":"Country","name":"United Kingdom"},"knowsAbout":["AI visibility for hotels","Generative engine optimisation (GEO) for hotels","Hotel structured data and schema markup","Hotel direct booking"]},
-{"@type":"WebSite","name":"Presence Pro","alternateName":"Presence Pro for hotels","url":"{{ url }}","publisher":{"@id":"{{ url }}/#org"}},
-{"@type":"SoftwareApplication","name":"Presence Pro","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"{{ url }}","description":"A dashboard that tracks how AI assistants and open data describe a hotel, which sources they rely on, and what to fix first.","offers":{{ offers_json }}},
-{"@type":"Service","name":"AI visibility dashboard for hotels","serviceType":"AI search visibility tracking for hotels","description":"A dashboard that tracks how AI assistants describe a hotel, who they name instead, which sources they rely on, and what to fix first. Single Hotel, Portfolio and Enterprise plans.","provider":{"@id":"{{ url }}/#org"},"areaServed":{"@type":"Country","name":"United Kingdom"},"audience":{"@type":"Audience","audienceType":"Hotels, hotel groups and hospitality agencies"}}
+{"@type":"Organization","@id":"{{ url }}/#org","name":"Presence Pro","alternateName":["Presence Pro for hotels","Presence Pro AI search intelligence"],"url":"{{ url }}","logo":"{{ url }}/icon-512.png","email":"{{ contact.email }}","description":"Presence Pro is a UK company that helps businesses see how AI assistants describe, compare and recommend them, and what to fix first. It runs for hotels today and is opening to private healthcare providers and private and international schools.","disambiguatingDescription":"AI search visibility intelligence for hotels, private clinics and schools. Not workforce, attendance or identity-verification software.","slogan":"Be found. Be recommended. Be chosen.","areaServed":{"@type":"Country","name":"United Kingdom"},"knowsAbout":["AI search visibility","Generative engine optimisation (GEO)","AI visibility for hotels","AI visibility for private healthcare providers","AI visibility for international schools","Hotel structured data and schema markup"]},
+{"@type":"WebSite","name":"Presence Pro","alternateName":"Presence Pro for hotels, clinics and schools","url":"{{ url }}","publisher":{"@id":"{{ url }}/#org"}},
+{"@type":"SoftwareApplication","name":"Presence Pro","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"{{ url }}","description":"A dashboard that tracks how AI assistants and open data describe a business, which sources they rely on, where competitors are ahead and what to fix first. Available for hotels today.","offers":{{ offers_json }}},
+{"@type":"ItemList","name":"Industries","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Hospitality","url":"{{ url }}/industries/hospitality.html"},
+{"@type":"ListItem","position":2,"name":"Private Healthcare","url":"{{ url }}/industries/healthcare.html"},
+{"@type":"ListItem","position":3,"name":"Private & International Education","url":"{{ url }}/industries/education.html"}]}
 ]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Does Presence Pro guarantee AI assistants will recommend my hotel?","acceptedAnswer":{"@type":"Answer","text":"No. Nobody can. Presence Pro shows what an assistant said on the day, which sources it relied on and what your own pages leave unanswered, so you can fix real gaps. It never promises rankings."}},
-{"@type":"Question","name":"How does Presence Pro test AI search?","acceptedAnswer":{"@type":"Answer","text":"It puts real traveller questions to an AI assistant with live web search, each more than once, and reports how often your hotel is named, who is named instead and which pages were cited."}},
-{"@type":"Question","name":"Do you read Booking.com and Tripadvisor?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Their terms prohibit automated collection and Presence Pro respects that. Listings are identified through public search results, and you can upload your own review export for a full review and reply analysis."}},
-{"@type":"Question","name":"Can I cancel?","acceptedAnswer":{"@type":"Answer","text":"Yes, at any time. Plans are monthly subscriptions and cancelling takes effect at the end of the period you have paid for."}}
+{"@type":"Question","name":"Which industries is Presence Pro for?","acceptedAnswer":{"@type":"Answer","text":"Hospitality (hotels, hotel groups and the agencies that serve them), private healthcare (private and cosmetic dental, implant and orthodontic, hair transplant, medical aesthetics and other self-pay elective providers) and private and international education (international schools, independent and boarding schools, and school groups)."}},
+{"@type":"Question","name":"Is Presence Pro available for clinics and schools today?","acceptedAnswer":{"@type":"Answer","text":"The full dashboard runs for hotels today. We are opening to private clinics and schools with early customers. The free snapshot is available to all three sectors; for clinics and schools it starts with what AI can read about you on your website and public sources."}},
+{"@type":"Question","name":"Does Presence Pro guarantee AI assistants will recommend my business?","acceptedAnswer":{"@type":"Answer","text":"No. Nobody can. Presence Pro shows what an assistant said on the day, which sources it relied on and where competitors are ahead, so you can fix real gaps. It never promises rankings, enquiries, bookings or applications."}},
+{"@type":"Question","name":"Where does the data come from?","acceptedAnswer":{"@type":"Answer","text":"Your public website, open sources such as OpenStreetMap and Wikidata, public search results and AI search answers. Presence Pro does not collect personal data about your customers, patients or pupils."}}
 ]}
 </script>
 
-<!-- THE STORY: hero and a scroll-driven demonstration share one sticky stage -->
-<section class="story" id="story">
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="hero-photo" aria-hidden="true"><img src="/img/hotel-lobby.jpg" alt="" width="1400" height="840"></div>
-  <div class="wrap story-grid">
-
-    <article class="chap s0" data-scene="0">
-      <p class="eyebrow">GEO for hotels</p>
-      <h1>Make Your Hotel More Visible in <em>AI Search</em></h1>
-      <p class="sub">Discover when AI recommends your competitors instead of you. Understand why, identify opportunities and track your hotel's visibility over time.</p>
-      <p class="geo-def"><b>GEO</b> (generative engine optimisation) is how AI assistants find and recommend a hotel. This is GEO, built for hotels.</p>
+<!-- HERO -->
+<section class="pp-hero">
+  <div class="wrap pp-grid">
+    <div>
+      <p class="eyebrow">AI search intelligence</p>
+      <h1>Be found. Be recommended. <em>Be chosen.</em></h1>
+      <p class="sub">Understand how AI assistants discover, compare and recommend your business. Presence Pro shows where you appear, where competitors are chosen instead and what to fix first, for businesses whose customers research before they decide.</p>
       <div class="cta-row">
         <a class="btn gold lg" href="#snapshot">Get Your Free AI Visibility Snapshot &rarr;</a>
         <a class="btn ghost lg" href="/sample-report.html">View Sample Report</a>
       </div>
-      <ul class="hotel-chips" aria-label="Who it is for">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V7l9-4 9 4v14M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/></svg>Independent hotels</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v7M3 18h18M3 15h18M7 8V6h4v2"/></svg>Boutique and city</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c2 0 2-1.5 5-1.5S9 17 12 17s2-1.5 5-1.5S19 17 22 17M2 21c2 0 2-1.5 5-1.5S9 21 12 21s2-1.5 5-1.5S19 21 22 21M12 3v8M8 7l4-4 4 4"/></svg>Resorts</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l5-3v14M8 21V4l6 2v15M14 21v-8l7 2v6M3 21h18"/></svg>Hotel groups</li>
-      </ul>
-      <ol class="process" aria-label="How the free snapshot works">
-        <li><b>1</b>Enter hotel details</li>
-        <li><b>2</b>AI visibility analysis</li>
-        <li><b>3</b>Receive your snapshot</li>
-      </ol>
       <p class="hero-note">Free, no card needed. <a href="/methodology.html">How it works</a></p>
-    </article>
-
-    <div class="story-stage" data-s="0" role="group" aria-label="Illustrative demonstration of how Presence Pro works, using a fictional hotel">
-      <ol class="stage-dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
-      <div class="stage-inner">
-
-        <div class="pn pn-answer on" data-p="answer">
-          <div class="chat-q" data-text="Which hotel near the conference centre is best for a business trip?"><span class="t"></span><i class="caret"></i></div>
-          <div class="chat-a">
-            <div class="who"><i></i>AI assistant &middot; live web search</div>
-            <div class="rec r1"><b>1</b><div><strong>Cathedral Close Inn</strong><span>Four-star, six minutes' walk, meeting rooms</span></div></div>
-            <div class="rec r2"><b>2</b><div><strong>Marlow &amp; Finch Hotel</strong><span>City centre, business lounge, early breakfast</span></div></div>
-            <div class="rec r3"><b>3</b><div><strong>The Quayside</strong><span>Riverside, free parking, short taxi ride</span></div></div>
-            <div class="rec ghost"><b>?</b><div><strong>The Harbour Lane Hotel</strong><span>Your hotel: not named in this answer</span></div></div>
-          </div>
-        </div>
-
-        <div class="pn pn-sources" data-p="sources" aria-hidden="false">
-          <svg class="lines" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C300 40 100 24 100 64"/><path d="M300 0 L300 64"/><path d="M300 0 C300 40 500 24 500 64"/></svg>
-          <div class="srcs3">
-            <div class="src s1"><small>Page it cited</small><b>Business-travel guide</b><span>Names Cathedral Close and Marlow &amp; Finch</span><em class="miss">You: not listed</em></div>
-            <div class="src s2"><small>Page it cited</small><b>Conference centre &ldquo;where to stay&rdquo;</b><span>Names the same two hotels</span><em class="miss">You: not listed</em></div>
-            <div class="src s3"><small>Page it cited</small><b>Booking site listing</b><span>Lists all four hotels</span><em class="hit">You: listed</em></div>
-          </div>
-        </div>
-
-        <div class="pn pn-site" data-p="site">
-          <div class="bw">
-            <div class="bw-bar"><i></i><i></i><i></i><span>harbourlanehotel.example</span></div>
-            <div class="bw-body">
-              <div class="bw-nav"><u></u><u></u><u class="pdf">Meetings (PDF)</u><u></u></div>
-              <div class="bw-hero"><s class="l1"></s><s class="l2"></s><s class="btn"></s></div>
-              <div class="bw-cols"><s></s><s></s><s></s></div>
-              <span class="scan"></span>
-              <span class="pin p1"><b>1</b></span><span class="pin p2"><b>2</b></span><span class="pin p3"><b>3</b></span>
-            </div>
-          </div>
-          <ul class="notes">
-            <li class="n1"><b>1</b>No mention of the conference centre, or the walk to it</li>
-            <li class="n2"><b>2</b>Meeting rooms exist only in a PDF</li>
-            <li class="n3"><b>3</b>Not on the two pages the assistant cited</li>
-          </ul>
-          <p class="hyp">Likely reasons to check, not proven causes.</p>
-        </div>
-
-        <div class="pn pn-actions" data-p="actions">
-          <h3>Priority actions</h3>
-          <div class="ac a1"><b>1</b><div><strong>Get onto the two pages the assistant cited</strong><span>Both name your rivals, not you. Honestly, and without paying for editorial.</span></div><em class="ck">Worth checking</em></div>
-          <div class="ac a2"><b>2</b><div><strong>Add the walking distance and meeting facilities as text</strong><span>On a page guests open. Evidence quoted.</span></div><em class="lk">Likely</em></div>
-          <div class="ac a3"><b>3</b><div><strong>Answer the family-friendly questions you're missing</strong><span>Named in 0 of 3 answers; rivals are named in all three.</span></div><em class="lk">Likely</em></div>
-        </div>
-
-        <div class="pn pn-dash" data-p="dash">
-          <div class="dsh">
-            <div class="dsh-top"><b>The Harbour Lane Hotel</b></div>
-            <div class="dsh-tabs" role="tablist" aria-label="Choose a question">
-              <button type="button" role="tab" aria-selected="true" data-k="all">All questions</button>
-              <button type="button" role="tab" aria-selected="false" data-k="conf">Conference centre</button>
-              <button type="button" role="tab" aria-selected="false" data-k="park">Free parking</button>
-              <button type="button" role="tab" aria-selected="false" data-k="fam">Family-friendly</button>
-            </div>
-            <div class="dsh-tiles">
-              <div class="dt"><small>AI visibility</small><div class="ring" id="dRing" style="--p:36"><b id="dPct">36%</b></div><span id="dNamed">named in 5 of 14 answers</span></div>
-              <div class="dt warn"><small>Missed recommendations</small><b id="dMiss">9</b><span>answers named rivals only</span></div>
-              <div class="dt"><small>Top competitor</small><b id="dTop">64%</b><span id="dTopN">The Lantern House</span></div>
-            </div>
-            <div class="dsh-bars" id="dBars" aria-live="polite"></div>
-            <p class="dsh-foot">Next month the same questions are asked again, so you can see what moved.</p>
-          </div>
-        </div>
-
-      </div>
+      <ul class="pp-sectors" aria-label="Industries">
+        <li><a href="/industries/hospitality.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V7l9-4 9 4v14M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/></svg>Hospitality</a></li>
+        <li><a href="/industries/healthcare.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg>Private Healthcare</a></li>
+        <li><a href="/industries/education.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5M22 10v6"/></svg>Private &amp; International Education</a></li>
+      </ul>
     </div>
 
-    <article class="chap" data-scene="1">
-      <p class="kick"><b>1</b>Where AI looked</p>
-      <h2>It doesn't guess. It quotes pages, and you're not on them.</h2>
-      <p>Presence Pro finds the pages the assistant relied on, and whether your hotel appears on them.</p>
-    </article>
-    <article class="chap" data-scene="2">
-      <p class="kick"><b>2</b>Why you were missed</p>
-      <h2>Then it reads your side of the story.</h2>
-      <p>Your website, listings and reviews, read the way an assistant reads them. What's missing, with the exact words and the page where it belongs.</p>
-    </article>
-    <article class="chap" data-scene="3">
-      <p class="kick"><b>3</b>What to do first</p>
-      <h2>A short list, ranked, with the evidence.</h2>
-      <p>Each action shows what we found, why it matters and how sure we are. No evidence, no recommendation.</p>
-    </article>
-    <article class="chap" data-scene="4">
-      <p class="kick"><b>4</b>Track it</p>
-      <h2>Then it asks again, every month.</h2>
-      <p>The same questions, word for word, so you can see what moved. We can't promise results; we show you the gaps, and the progress.</p>
-      <div class="cta-row"><a class="btn gold lg" href="#snapshot">Get Your Free AI Visibility Snapshot &rarr;</a><a class="btn ghost lg" href="/sample-report.html">View Sample Report</a></div>
-    </article>
+    <div class="aiq" data-tabs>
+      <div class="aiq-tabs" role="tablist" aria-label="Choose an industry example">
+        <button type="button" role="tab" id="aiq-t1" aria-selected="true" aria-controls="aiq-p1">Hospitality</button>
+        <button type="button" role="tab" id="aiq-t2" aria-selected="false" aria-controls="aiq-p2" tabindex="-1">Healthcare</button>
+        <button type="button" role="tab" id="aiq-t3" aria-selected="false" aria-controls="aiq-p3" tabindex="-1">Education</button>
+      </div>
 
-  </div>
-  <div class="story-street" aria-hidden="true"></div>
-</section>
+      <div class="aiq-panel" id="aiq-p1" role="tabpanel" aria-labelledby="aiq-t1">
+        <div class="aiq-q"><small>A guest asks an AI assistant</small>Which hotel near the conference centre is best for a business trip?</div>
+        <div class="aiq-a"><small>The assistant answers</small>
+          <ol><li><b>1</b>Cathedral Close Inn<span>meeting rooms</span></li><li><b>2</b>Marlow &amp; Finch Hotel<span>business lounge</span></li><li><b>3</b>The Quayside<span>free parking</span></li><li class="you"><b>?</b>Your hotel<span>not named</span></li></ol></div>
+        <div class="aiq-behind"><div><small>Pages it relied on</small><b>A travel guide and a booking site</b></div><div><small>Named instead</small><b>Three competitors</b></div><div><small>To fix first</small><b>Meeting facilities, as plain text</b></div></div>
+      </div>
 
-<!-- HOTEL PHOTOGRAPHY -->
-<section class="photo-band" aria-label="The things guests ask AI about">
-  <div class="wrap">
-    <h2 class="pb-h rv">Guests ask AI about the things you already offer.</h2>
-    <div class="pb-grid">
-      <figure class="ph rv"><img src="/img/hotel-room.jpg" width="1000" height="1500" loading="lazy" alt="A bright hotel bedroom with a made bed"><figcaption><q>Is the room quiet, with a comfortable bed?</q></figcaption></figure>
-      <figure class="ph pb-wide rv d1"><img src="/img/hotel-lobby.jpg" width="1400" height="840" loading="lazy" alt="A hotel lobby with a marble reception desk"><figcaption><q>What is arrival like, and is reception staffed all day?</q></figcaption></figure>
-      <figure class="ph rv d2"><img src="/img/hotel-pool.jpg" width="1000" height="1500" loading="lazy" alt="A hotel swimming pool with sun loungers"><figcaption><q>Is there a pool, and when is it open?</q></figcaption></figure>
+      <div class="aiq-panel" id="aiq-p2" role="tabpanel" aria-labelledby="aiq-t2" hidden>
+        <div class="aiq-q"><small>A patient asks an AI assistant</small>Which dental clinics in London specialise in dental implants?</div>
+        <div class="aiq-a"><small>The assistant answers</small>
+          <ol><li><b>1</b>Harbour Row Dental<span>implants</span></li><li><b>2</b>Marlow Implant Centre<span>implant specialists</span></li><li><b>3</b>Cavendish Smile Clinic<span>cosmetic and implants</span></li><li class="you"><b>?</b>Your clinic<span>not named</span></li></ol></div>
+        <div class="aiq-behind"><div><small>Pages it relied on</small><b>A directory and a patient guide</b></div><div><small>Named instead</small><b>Three competitors</b></div><div><small>To fix first</small><b>Treatment pages that say it plainly</b></div></div>
+      </div>
+
+      <div class="aiq-panel" id="aiq-p3" role="tabpanel" aria-labelledby="aiq-t3" hidden>
+        <div class="aiq-q"><small>A parent asks an AI assistant</small>Which international schools in Dubai offer the British curriculum?</div>
+        <div class="aiq-a"><small>The assistant answers</small>
+          <ol><li><b>1</b>Meridian British School<span>British curriculum</span></li><li><b>2</b>Oakfield International<span>British and IB</span></li><li><b>3</b>The Westbrook Academy<span>British curriculum</span></li><li class="you"><b>?</b>Your school<span>not named</span></li></ol></div>
+        <div class="aiq-behind"><div><small>Pages it relied on</small><b>A relocation guide and a directory</b></div><div><small>Named instead</small><b>Three competitors</b></div><div><small>To fix first</small><b>Curriculum and fees, stated clearly</b></div></div>
+      </div>
+      <p class="aiq-cap">An example of the kind of answer we examine. Names are fictional.</p>
     </div>
   </div>
 </section>
 
-<!-- WHO IT IS FOR -->
-<section class="whofor" aria-label="Who Presence Pro is for">
+<!-- THREE SECTORS, ONE PLATFORM -->
+<section class="lp-sec" id="industries">
   <div class="wrap">
-    <h2 class="who-h rv">Built for every kind of hotel business.</h2>
-    <div class="who-grid">
-      <a class="who-card rv" href="/ai-visibility-for-hotels.html"><img src="/img/hotel-room.jpg" width="1000" height="1500" loading="lazy" alt=""><span class="who-t"><b>For hotels</b><i>Know whether AI names you, and what to fix.</i></span><u>See how it works &rarr;</u></a>
-      <a class="who-card rv d1" href="/for-hotel-groups.html"><img src="/img/hotel-lobby.jpg" width="1400" height="840" loading="lazy" alt=""><span class="who-t"><b>For hotel groups</b><i>Every property in one dashboard.</i></span><u>See the group view &rarr;</u></a>
-      <a class="who-card rv d2" href="/for-agencies.html"><img src="/img/room-breakfast.jpg" width="1000" height="1500" loading="lazy" alt=""><span class="who-t"><b>For agencies</b><i>Add AI visibility to your clients' retainers.</i></span><u>Try it on a client &rarr;</u></a>
+    <div class="lp-head rv"><p class="eyebrow">Industries</p><h2>One platform, built around how each sector is chosen.</h2><p>People ask AI different questions and weigh different things depending on what they are buying. Presence Pro is built sector by sector, so the questions, the competitors and the recommendations fit the decision.</p></div>
+    <div class="sectors">
+      <a class="sector hosp rv" href="/industries/hospitality.html">
+        <div class="sector-art"><span class="tag live">Live today</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V7l9-4 9 4v14M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/></svg></div>
+        <div class="sector-body"><h3>Hospitality</h3><p class="sq">Which hotel near the conference centre has parking and an early breakfast?</p><p>Guest discovery, traveller segments, competitor hotels and direct booking. A dashboard for a single hotel, and a portfolio view for groups.</p><u>Explore hospitality &rarr;</u></div>
+      </a>
+      <a class="sector health rv d1" href="/industries/healthcare.html">
+        <div class="sector-art"><span class="tag next">Opening to early customers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg></div>
+        <div class="sector-body"><h3>Private Healthcare</h3><p class="sq">Compare hair transplant clinics in the UK.</p><p>How patients research treatments and compare clinics, and whether AI describes yours accurately against your local competitors.</p><u>Explore healthcare &rarr;</u></div>
+      </a>
+      <a class="sector edu rv d2" href="/industries/education.html">
+        <div class="sector-art"><span class="tag next">Opening to early customers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5M22 10v6"/></svg></div>
+        <div class="sector-body"><h3>Private &amp; International Education</h3><p class="sq">Which international schools in Singapore offer the IB curriculum?</p><p>How families shortlist schools, often from another country, and how AI describes your curriculum, facilities and fees.</p><u>Explore education &rarr;</u></div>
+      </a>
     </div>
-    <p class="who-more rv">New to this? <a href="/sample-dashboard.html">Try the sample dashboard</a> &middot; <a href="/geo-for-hotels.html">What is GEO for hotels?</a> &middot; <a href="/guides.html">All guides</a></p>
+    <p class="sectors-foot rv">One platform, the same plans and the same free snapshot for every sector. <a href="/pricing.html">See pricing</a></p>
   </div>
 </section>
 
-<!-- WHY IT MATTERS -->
-<section id="why" class="hs">
+<!-- WHAT YOU LEARN -->
+<section class="lp-sec alt" id="what-you-learn">
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">Why it matters</p>
-      <h2>Guests are already asking AI where to stay.</h2>
-      <p>If your pages, listings and reviews are missing or disagree, you may not be in the answer.</p>
+    <div class="lp-head rv"><p class="eyebrow">What Presence Pro shows you</p><h2>Six questions every business should be able to answer.</h2><p>Asked the way your customers ask, and repeated so one lucky or unlucky answer does not mislead you.</p></div>
+    <div class="lp-cards">
+      <article class="lp-card rv"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Does AI recommend us?</h3><p>How often AI names your business for the searches your customers make, shown as a range rather than one lucky answer.</p></article>
+      <article class="lp-card rv d1"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Which customers and searches do we win?</h3><p>Which kinds of customer and which kinds of search you appear for, and which you do not.</p></article>
+      <article class="lp-card rv d2"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Where do competitors beat us, and why?</h3><p>Who is named instead, how often, and what their pages say that yours do not.</p></article>
+      <article class="lp-card rv"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div><h3>What is shaping the answers?</h3><p>The pages, directories and reviews the assistant relied on, and whether you appear on them.</p></article>
+      <article class="lp-card rv d1"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>What should we fix first?</h3><p>A short, ranked list of actions, each one with the evidence behind it.</p></article>
+      <article class="lp-card rv d2"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg></div><h3>Is it improving?</h3><p>The same questions asked again every month, so you can see what moved and what you have done.</p></article>
     </div>
-    <div class="stats">
-      <div class="stat rv"><b class="big">52%</b><p>of British travellers now use AI tools to help plan travel, up from 40% a year earlier.</p>
-        <small>MMGY Travel Intelligence, June 2026. <a href="https://www.hospitalitynet.org/news/4132965/uk-travelers-lead-europe-in-using-ai-and-social-media-to-plan-holidays" target="_blank" rel="noopener">Source</a></small></div>
-      <div class="stat rv d1"><b class="big">56%</b><p>of US leisure travellers used AI for planning, booking or help at their destination on a trip in the past 12 months.</p>
-        <small>Phocuswright, The AI Surge, March 2026. <a href="https://www.phocuswright.com/Travel-Research/Research-Updates/2026/The-fastest-shift-in-travel-behavior-just-became-the-default" target="_blank" rel="noopener">Source</a></small></div>
-      <div class="stat rv d2"><b class="big">2&times;</b><p>UK adults using AI for holiday ideas doubled in a year, from 4% to 8%.</p>
-        <small>Abta Holiday Habits 2025-26. <a href="https://www.abta.com/news/ai-march-its-use-holiday-inspiration-doubles-year" target="_blank" rel="noopener">Source</a></small></div>
-    </div>
-    <p class="stat-note rv">These surveys ask different questions of different people, so the numbers differ; all three point up.</p>
+    <p class="pp-note rv">This is how the platform works for hotels today. Healthcare and education views are being shaped with early customers: <a href="/industries/healthcare.html">see what is live and what is next</a>.</p>
+  </div>
+</section>
 
-    <div class="flipper rv" style="margin-top:56px">
-      <h3 class="flip-h">A guest who books through a booking site usually costs you commission.</h3>
-      <div class="flip-sw" role="tablist" aria-label="Compare">
-        <button type="button" role="tab" aria-selected="true" data-st="today">Today, for many hotels</button>
-        <button type="button" role="tab" aria-selected="false" data-st="fixed">With the gaps fixed</button>
-      </div>
-      <div class="flip-viz" data-st="today">
-        <div class="fl fl-today">
-          <div class="node"><small>A guest asks AI</small><b>&ldquo;Which hotel near the cathedral has parking?&rdquo;</b></div>
-          <span class="arr" aria-hidden="true"></span>
-          <div class="node"><small>The assistant answers</small><b>It quotes a booking site, because your own page doesn't say</b></div>
-          <span class="arr" aria-hidden="true"></span>
-          <div class="node bad"><small>The guest books</small><b>On the booking site. You pay commission.</b></div>
-        </div>
-        <div class="fl fl-fixed">
-          <div class="node"><small>The same question</small><b>From a guest who has never heard of you</b></div>
-          <span class="arr" aria-hidden="true"></span>
-          <div class="node"><small>The assistant answers</small><b>It can quote your own page: parking, breakfast, cancellation</b></div>
-          <span class="arr" aria-hidden="true"></span>
-          <div class="node good"><small>The guest decides</small><b>With a reason to book on your website.</b></div>
-        </div>
-      </div>
-      <p class="fine">Work out what a direct booking is worth to you with the <a href="/pricing.html#be-wrap">break-even calculator</a>.</p>
+<!-- HOW IT WORKS -->
+<section class="lp-sec">
+  <div class="wrap">
+    <div class="lp-head rv"><p class="eyebrow">How it works</p><h2>From your web address to a plan.</h2><p>No integrations, no tags on your site and no access to your systems.</p></div>
+    <ol class="lp-steps">
+      <li><b>Tell us your website</b><span>That is all we need to begin. A free snapshot comes first.</span></li>
+      <li><b>We ask what your customers ask</b><span>Real questions for your sector and area, each asked more than once.</span></li>
+      <li><b>You see where you stand</b><span>Who is named, which pages were used and where competitors are ahead.</span></li>
+      <li><b>Fix, then track</b><span>A ranked plan, and a dashboard that asks again every month.</span></li>
+    </ol>
+    <p class="pp-note rv">For hotels this runs end to end today. For clinics and schools we begin with what AI can read about you on your website and public sources, and add question tracking as we build it with early customers.</p>
+  </div>
+</section>
+
+<!-- WHY SECTOR BY SECTOR -->
+<section class="pp-dark" id="sector-specific">
+  <div class="wrap">
+    <p class="eyebrow">Why sector by sector</p>
+    <h2>A score is not a plan. Your sector decides what matters.</h2>
+    <p class="lede">A guest planning a conference trip, a patient comparing implant clinics and a parent weighing curricula ask very different things and decide in very different ways. Generic monitoring cannot know that. Presence Pro is built around it.</p>
+    <div class="pp-cols">
+      <div class="rv"><b>The questions are yours</b><span>Written for your sector and your area, not a template with the industry name swapped in.</span></div>
+      <div class="rv d1"><b>The competitors are real</b><span>You are compared with the businesses actually named alongside you, not a generic benchmark.</span></div>
+      <div class="rv d2"><b>The actions fit the decision</b><span>Facilities for hotels, treatments and practitioners for clinics, curriculum and fees for schools. The gaps that matter differ.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HONEST BY DESIGN -->
+<section class="lp-sec">
+  <div class="wrap">
+    <div class="lp-head rv"><p class="eyebrow">Honest by design</p><h2>What we will and will not tell you.</h2></div>
+    <div class="lp-honest">
+      <div class="rv"><b>Evidence for every finding</b><span>The page, the quotation or the source behind it. No evidence, no recommendation.</span></div>
+      <div class="rv d1"><b>No guarantees</b><span>Nobody can promise an assistant will recommend a business, or what enquiries, bookings or applications follow. We show the gaps and your progress.</span></div>
+      <div class="rv d2"><b>&ldquo;Not assessed&rdquo; is an answer</b><span>If we could not check something, we say so rather than score it.</span></div>
     </div>
   </div>
 </section>
@@ -224,17 +159,18 @@ js: home.js
   <div class="wrap snap-grid">
     <div class="rv">
       <p class="eyebrow">Free snapshot</p>
-      <h2>See what AI says about your hotel. Free.</h2>
+      <h2>See how AI describes your business. Free.</h2>
       <ol class="process big-process">
-        <li><b>1</b><span><i>Enter hotel details</i>Name, website and your email. Under a minute.</span></li>
-        <li><b>2</b><span><i>AI visibility analysis</i>We put traveller questions about your area to an AI assistant.</span></li>
-        <li><b>3</b><span><i>Receive your snapshot</i>A one-page summary by email: who it names, and the first things to fix.</span></li>
+        <li><b>1</b><span><i>Tell us about your business</i>Name, website and your email. Under a minute.</span></li>
+        <li><b>2</b><span><i>We analyse what AI can see</i>For hotels we also put traveller questions to an AI assistant. For clinics and schools we start with your website and public sources.</span></li>
+        <li><b>3</b><span><i>Receive your snapshot</i>A one-page summary by email, with the first things to fix.</span></li>
       </ol>
     </div>
     <div class="form-card rv d1">
       <form class="form" id="snapshotForm" novalidate>
-        <div class="full"><label for="sh">Hotel name</label><input id="sh" name="hotel" required maxlength="120" autocomplete="organization"></div>
-        <div class="full"><label for="sw">Hotel website</label><input id="sw" name="website" autocomplete="url" placeholder="yourhotel.com" required maxlength="300"></div>
+        <div class="full"><label for="sh">Business name</label><input id="sh" name="business" required maxlength="120" autocomplete="organization"></div>
+        <div class="full"><label for="sw">Website</label><input id="sw" name="website" autocomplete="url" placeholder="yourbusiness.com" required maxlength="300"></div>
+        <div class="full"><label for="ss">Industry</label><select id="ss" name="sector"><option value="Hospitality">Hospitality (hotel, group or agency)</option><option value="Private healthcare">Private healthcare</option><option value="Private or international education">Private or international education</option><option value="Other">Something else</option></select></div>
         <div class="full"><label for="se">Your email</label><input id="se" name="email" type="email" autocomplete="email" required maxlength="200"></div>
         <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="full"><button class="btn gold lg" type="submit" style="width:100%">Get my free snapshot &rarr;</button></div>
@@ -250,14 +186,15 @@ js: home.js
   <div class="wrap">
     <div class="sec-head center rv" style="text-align:center">
       <p class="eyebrow">Pricing</p>
-      <h2>A dashboard for your hotel, or for the whole group.</h2>
-      <p>Single Hotel from {{ lowest_price }} a month, Portfolio from {{ price_portfolio_large }} a hotel a month. Prices exclude VAT. Cancel any time.</p>
+      <h2>One set of plans for every industry.</h2>
+      <p>From {{ lowest_price }} a month for one site, or from {{ price_portfolio_large }} a site a month for a portfolio. Prices exclude VAT. Cancel any time.</p>
     </div>
     <a class="offer-card rv" href="/founding.html">
-      <div class="oc-copy"><span class="oc-tag">Early-joiner offer</span><b>{{ founding_headline }}</b><span>{{ price_founding }} a month for your first {{ founding_months }} months instead of {{ price_single }}, with the complete platform and a dashboard for your hotel.</span></div>
+      <div class="oc-copy"><span class="oc-tag">Early-joiner offer</span><b>{{ founding_headline }}</b><span>{{ price_founding }} a month for your first {{ founding_months }} months instead of {{ price_single }}, with the complete platform and a dashboard for your business.</span></div>
       <div class="oc-price"><b>{{ price_founding }}</b><small>/month for {{ founding_months }} months</small><u>Claim early-joiner pricing &rarr;</u></div>
     </a>
     {{ plans_home }}
+    <p class="plans-note rv">The plans are named for hotels, where the platform runs today. Private clinics and schools join the same plans, priced per site.</p>
     <p class="plans-foot rv"><a href="/pricing.html">Compare plans and subscribe &rarr;</a> &nbsp;&middot;&nbsp; <a href="/founding.html">Early-joiner offer: {{ price_founding }}/month for {{ founding_months }} months</a></p>
   </div>
 </section>
@@ -267,22 +204,20 @@ js: home.js
   <div class="wrap">
     <div class="sec-head center rv" style="text-align:center"><p class="eyebrow">Questions</p><h2>Straight answers</h2></div>
     <div class="faq rv">
-      <details><summary>Will this get AI assistants to recommend my hotel?</summary><p>We can't promise that, and nobody honestly can. Presence Pro shows what AI said, which sources it relied on and what your own pages leave unanswered, so you can fix real gaps.</p></details>
-      <details><summary>Where does the data come from?</summary><p>Your public website, open sources such as OpenStreetMap and Wikidata, public search results, and AI search answers. We don't read Booking.com or Tripadvisor directly, as their terms prohibit it; you can upload your own review export for a full review analysis. <a href="/methodology.html" style="color:var(--gold)">Read the methodology</a>.</p></details>
-      <details><summary>How do I get my dashboard?</summary><p>Subscribe and tell us your hotel's website. We set up your dashboard and log you in; it tracks your hotel's AI visibility, competitors and actions, and updates every month. You can pull a report from it whenever you need one. There's nothing to install.</p></details>
-      <details><summary>What does it cost, and can I cancel?</summary><p>Single Hotel is {{ lowest_price }} a month per hotel (or {{ price_single_annual }} a year), Portfolio is from {{ price_portfolio_large }} per hotel a month, and Enterprise is by quotation. Prices exclude VAT. Cancel any time. See <a href="/pricing.html" style="color:var(--gold)">pricing</a>, or the <a href="/founding.html" style="color:var(--gold)">early-joiner offer</a>.</p></details>
+      <details><summary>Which industries is Presence Pro for?</summary><p>Hospitality (hotels, hotel groups and the agencies that serve them), private healthcare (private and cosmetic dental, implant and orthodontic, hair transplant, medical aesthetics and other self-pay elective providers) and private and international education (international schools, independent and boarding schools, and school groups). They share one pattern: customers research and compare several providers before they choose.</p></details>
+      <details><summary>Is it available for clinics and schools today?</summary><p>The full dashboard runs for hotels today. We are opening to private clinics and schools with early customers, and we would rather say so plainly than overpromise. The free snapshot is open to all three sectors; for clinics and schools it starts with what AI can read about you on your website and public sources.</p></details>
+      <details><summary>Will this get AI assistants to recommend my business?</summary><p>We cannot promise that, and nobody honestly can. Presence Pro shows what AI said, which sources it relied on and where competitors are ahead, so you can fix real gaps. It never promises rankings, enquiries, bookings or applications.</p></details>
+      <details><summary>Where does the data come from?</summary><p>Your public website, open sources such as OpenStreetMap and Wikidata, public search results and AI search answers. We do not read Booking.com or Tripadvisor directly, as their terms prohibit it. We do not collect personal data about your customers, patients or pupils. <a href="/methodology.html" style="color:var(--gold-d)">Read the methodology</a>.</p></details>
+      <details><summary>What does it cost, and can I cancel?</summary><p>Plans start at {{ lowest_price }} a month for one site (or {{ price_single_annual }} a year), Portfolio is from {{ price_portfolio_large }} a site a month, and Enterprise is by quotation. Prices exclude VAT. Cancel any time. The same plans apply to every industry. See <a href="/pricing.html" style="color:var(--gold-d)">pricing</a>, or the <a href="/founding.html" style="color:var(--gold-d)">early-joiner offer</a>.</p></details>
     </div>
   </div>
 </section>
 
 <!-- FINAL CTA -->
-<section class="final final-img dark">
-  <div class="wrap final-grid">
-    <div>
-      <h2 class="rv">Find out what AI says about your hotel.</h2>
-      <p class="rv d1">A free one-page report on your hotel, by email. Or look at a sample report first.</p>
-      <div class="cta-row rv d2"><a class="btn gold lg" href="#snapshot">Get Your Free AI Visibility Snapshot &rarr;</a><a class="btn ghost lg" href="/sample-report.html">View Sample Report</a></div>
-    </div>
-    <figure class="ph ph-evening rv d1"><img src="/img/breakfast-buffet.jpg" width="1400" height="934" loading="lazy" alt="A hotel breakfast buffet with salads and fruit"></figure>
+<section class="final dark">
+  <div class="wrap">
+    <h2 class="rv">Find out how AI describes your business.</h2>
+    <p class="rv d1">A free one-page snapshot by email. Or look at a sample report first.</p>
+    <div class="cta-row rv d2"><a class="btn gold lg" href="#snapshot">Get Your Free AI Visibility Snapshot &rarr;</a><a class="btn ghost lg" href="/sample-report.html">View Sample Report</a></div>
   </div>
 </section>

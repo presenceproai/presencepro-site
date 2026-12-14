@@ -51,3 +51,8 @@ body { padding-top: var(--promo); }
 /* phone menu: taller than the screen on short phones, so it scrolls; solid background */
 @media (max-width: 760px) { .links { max-height: calc(100vh - 68px - var(--promo)); max-height: calc(100dvh - 68px - var(--promo)); overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fbf8f1 !important; } .links a { padding-top: 13px; padding-bottom: 13px; } .dd-m a { padding-top: 12px; padding-bottom: 12px; } }
 @media (max-width: 760px) { body:has(.nav.menu-open) .chat-fab { display: none; } }
+
+/* Industries menu: current section, and the hospitality sub-links in the footer */
+.dd-b[aria-current] { color: var(--ink); box-shadow: 0 2px 0 var(--gold); }
+.foot-grid a.fsub { padding-left: 14px; font-size: .92rem; opacity: .85; position: relative; }
+.foot-grid a.fsub::before { content: ""; position: absolute; left: 2px; top: .72em; width: 6px; height: 1px; background: rgba(255,255,255,.45); }
