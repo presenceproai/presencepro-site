@@ -233,3 +233,6 @@ body.home .snap .big-process li b { background: linear-gradient(135deg, #d3ab63,
 /* the secondary button on the dark homepage hero */
 body.home .pp-hero .btn.ghost { color: #fff; background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.45); }
 body.home .pp-hero .btn.ghost:hover { background: rgba(255,255,255,.14); border-color: #e0bd78; }
+
+.soon { margin: 0 0 18px; color: var(--muted); font-size: .98rem; }
+.soon .tag { margin-right: 8px; }

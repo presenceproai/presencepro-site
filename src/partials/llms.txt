@@ -1,11 +1,11 @@
 # Presence Pro
 
-> Presence Pro (also written Presence Pro for hotels, clinics and schools; website presencepro.co.uk) is a UK-focused AI search intelligence platform. It shows how AI assistants and open data describe a business, which sources those answers rely on, where competitors are ahead and what to fix first (GEO, or generative engine optimisation). It runs end to end for hotels today and is opening to private healthcare providers and to private and international schools. It is not related to workforce, attendance or identity-verification software with a similar name. It re-tests every month. Every finding shows its evidence, and anything it cannot measure is marked "not assessed". Website: {{ url }}
+> Presence Pro (also written Presence Pro for hotels, clinics and schools; website presencepro.co.uk) is a UK-focused AI search intelligence platform. It shows how AI assistants and open data describe a business, which sources those answers rely on, where competitors are ahead and what to fix first (GEO, or generative engine optimisation). It runs end to end for hotels today; versions for private healthcare providers and for private and international schools are coming soon. It is not related to workforce, attendance or identity-verification software with a similar name. It re-tests every month. Every finding shows its evidence, and anything it cannot measure is marked "not assessed". Website: {{ url }}
 
 ## Industries
 - Hospitality (live today): hotels, hotel groups and the agencies that serve them. {{ url }}/industries/hospitality.html
-- Private healthcare (opening to early customers): private and cosmetic dental, implant and orthodontic practices, hair transplant clinics, medical aesthetics, cosmetic surgery and other self-pay elective providers. {{ url }}/industries/healthcare.html
-- Private and international education (opening to early customers): international schools, independent and boarding schools, and school groups. {{ url }}/industries/education.html
+- Private healthcare (coming soon, not yet available): private and cosmetic dental, implant and orthodontic practices, hair transplant clinics, medical aesthetics, cosmetic surgery and other self-pay elective providers. {{ url }}/industries/healthcare.html
+- Private and international education (coming soon, not yet available): international schools, independent and boarding schools, and school groups. {{ url }}/industries/education.html
 
 ## What it does (how it runs for hotels today)
 - Checks whether a hotel's own website answers the questions guests ask (parking, breakfast, check-in, pets, accessibility), quoting the exact words and page.
@@ -15,8 +15,8 @@
 - Tracks the hotel's actions and compares each month with the last; reports (PDF) can be pulled from the dashboard.
 
 ## Clinics and schools
-- The free snapshot is open to every sector. For clinics and schools it starts with what AI can read about the business on its website and public sources.
-- Treatment-by-treatment or curriculum-by-curriculum question tracking, local competitor sets, views by recruitment market and sector dashboards are being built with early customers. They are not live yet.
+- The free snapshot is available to hotels now. Clinics and schools can register their interest through the snapshot form and will be told when their versions open.
+- Treatment-by-treatment or curriculum-by-curriculum question tracking, local competitor sets, views by recruitment market and sector dashboards are being built. They are not live yet.
 
 ## What it does not do
 - It does not guarantee that any AI assistant will recommend a business, or what bookings, enquiries, patients or applications follow.
@@ -25,7 +25,7 @@
 - It does not read Booking.com or Tripadvisor pages directly (their terms prohibit automated collection).
 - It does not score what it could not measure.
 
-## Pricing (GBP, all prices exclude VAT, which is added at checkout where it applies; subscription, cancel any time; the plans are named for hotels and apply to every sector, priced per site)
+## Pricing (GBP, all prices exclude VAT, which is added at checkout where it applies; subscription, cancel any time; the plans are named for hotels, where the platform runs today)
 {{ llms_plans }}
 Subscribers get a dashboard for their business (and a portfolio dashboard across sites on Portfolio) and can pull reports from it; there is no self-service audit tool. A free one-page report (the snapshot) can be requested at {{ url }}/snapshot.html.
 
