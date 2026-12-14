@@ -1,337 +1,93 @@
 (function () {
   "use strict";
   var cfg = window.PP || {};
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Sends a form to the form service named in site.json (Web3Forms or Formspree), so the visitor never leaves the page. Resolves once it was accepted.
-  window.PPsend = function (data, subject) {
+  // Sends a form through the form service named in site.json (Web3Forms), so the visitor never leaves the page.
+  function send(data, subject) {
+    if (!cfg.FORM_ENDPOINT) return Promise.reject(new Error("no endpoint"));
     if (cfg.FORM_KEY) { data.append("access_key", cfg.FORM_KEY); data.append("subject", subject); data.append("from_name", "Presence Pro website"); }
     return fetch(cfg.FORM_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: data })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error(j.message || r.status); }); });
-  };
+  }
+  window.PPsend = send;
 
-  // nav: solid once scrolled, mobile menu
+  // mobile menu and the Industries dropdown (hover works by CSS; this is for touch and keyboard)
   var nav = $("#nav"), links = $("#links"), btn = $("#menuBtn");
-  function stick() { nav.classList.toggle("stuck", window.scrollY > 24); }
-  stick(); window.addEventListener("scroll", stick, { passive: true });
-  btn.addEventListener("click", function () {
-    var open = links.classList.toggle("open");
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    nav.classList.toggle("menu-open", open);
+  if (btn && links) {
+    btn.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    $$("a", links).forEach(function (a) { a.addEventListener("click", function () { links.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }); });
+  }
+  $$(".dd").forEach(function (dd) {
+    var b = $(".dd-b", dd);
+    b.addEventListener("click", function () { var o = dd.classList.toggle("open"); b.setAttribute("aria-expanded", o ? "true" : "false"); });
+    document.addEventListener("click", function (e) { if (!dd.contains(e.target)) { dd.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
+    dd.addEventListener("keydown", function (e) { if (e.key === "Escape") { dd.classList.remove("open"); b.setAttribute("aria-expanded", "false"); b.focus(); } });
   });
-  $$("a", links).forEach(function (a) { a.addEventListener("click", function () { links.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); nav.classList.remove("menu-open"); }); });
 
   // scroll reveal
   var rv = $$(".rv");
   if (reduce || !("IntersectionObserver" in window)) { rv.forEach(function (e) { e.classList.add("on"); }); }
   else {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }); }, { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     rv.forEach(function (e) { io.observe(e); });
   }
 
-  // billing: monthly / yearly switch and the buy buttons. Subscribe opens Stripe through our own checkout; a Payment Link from site.json
-  // (if one is set) or the contact page is the fallback.
-  var interval = "monthly";
-  function link(id) { var l = cfg.LINKS && cfg.LINKS[id]; if (!l) return ""; return l[interval] || (interval === "annual" ? l.monthly || "" : ""); }
-  function paint() {
-    var key = interval === "annual" ? "a" : "m";
-    $$("[data-m]").forEach(function (e) { var v = e.getAttribute("data-" + key); if (v !== null) e.textContent = v; });
-    $$("[data-buy]").forEach(function (a) {
-      var id = a.getAttribute("data-buy"), url = link(id);
-      if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-      else { a.href = "/contact.html?plan=" + id + "&billing=" + (id === "single" ? interval : "monthly"); a.removeAttribute("target"); }
-    });
-    $$(".toggle button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-interval") === interval ? "true" : "false"); });
-    calcs();
-  }
-  // price for one hotel at this number: Portfolio has volume tiers, the tier price applying to every hotel
-  function unit(c, n, yearly) {
-    var t = c.getAttribute("data-tiers");
-    if (t && !yearly) {
-      try { var a = JSON.parse(t); for (var i = 0; i < a.length; i++) { if (n >= a[i].from && n <= a[i].to) return a[i].price; } return a[a.length - 1].price; } catch (e) { /* fall through */ }
-    }
-    return parseFloat(c.getAttribute(yearly ? "data-pa" : "data-pm"));
-  }
-  function bounds(c) { return { lo: parseInt(c.getAttribute("data-min"), 10) || 1, hi: parseInt(c.getAttribute("data-max"), 10) || 99 }; }
-  // "How many hotels?" totals on the pricing cards
-  function calcs() {
-    $$("[data-calc]").forEach(function (c) {
-      var inp = $("input", c), bd = bounds(c);
-      var n = Math.max(bd.lo, Math.min(bd.hi, parseInt(inp.value, 10) || bd.lo));
-      var yearly = interval === "annual" && c.getAttribute("data-pa");
-      var each = unit(c, n, yearly);
-      var money = function (x) { return "\u00a3" + x.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
-      $(".total", c).textContent = n + (n === 1 ? " hotel" : " hotels") + (n > 1 ? " at " + money(each) + " each" : "") + ": " + money(n * each) + (yearly ? " a year" : " a month") + " plus VAT";
-      var q = $(".qtyn", c); if (q) q.textContent = n;
-      var x = $(".cross[data-from]", c); if (x) x.hidden = n < (parseInt(x.getAttribute("data-from"), 10) || 5);
-    });
-  }
-  $$("[data-calc] .step-btn").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var c = b.closest("[data-calc]"), i = $("input", c), bd = bounds(c);
-      i.value = Math.max(bd.lo, Math.min(bd.hi, (parseInt(i.value, 10) || bd.lo) + parseInt(b.getAttribute("data-dir"), 10)));
-      calcs();
-    });
-  });
-  $$("[data-calc] input").forEach(function (i) {
-    i.addEventListener("input", calcs);
-    i.addEventListener("change", function () { var c = i.closest("[data-calc]"), bd = bounds(c), v = parseInt(i.value, 10) || 0; if (v < bd.lo) i.value = bd.lo; if (v > bd.hi) i.value = bd.hi; calcs(); });
-  });
-  // open Stripe with the number of hotels already chosen. If our checkout cannot be reached, fall back to `go` (a Payment Link or the contact page).
-  function openCheckout(a, body, go, failText) {
-    var label = a.textContent;
-    a.textContent = "Opening checkout\u2026"; a.setAttribute("aria-busy", "true");
-    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 70000);   // the free host can take a minute to wake
-    var back = function () { a.textContent = label; a.removeAttribute("aria-busy"); };
-    fetch(cfg.CHECKOUT_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctl.signal })
-      .then(function (r) { clearTimeout(t); return r.json().catch(function () { return {}; }).then(function (j) { if (r.ok && j.ok && j.url) { window.location.href = j.url; return; } if (r.status === 400 && j.error) { throw new Error(j.error); } throw new Error("fallback"); }); })
-      .catch(function (err) {
-        clearTimeout(t); back();
-        if (err && err.message && err.message !== "fallback" && err.name !== "AbortError" && err.message !== "Failed to fetch") { alert(err.message); }
-        else if (go) { window.location.href = go; }
-        else { alert(failText || ("Sorry, checkout could not be opened just now. Please email " + (cfg.EMAIL || "us") + ".")); }
-      });
-  }
-  $$("[data-buy]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      if (!cfg.CHECKOUT_ON || !cfg.CHECKOUT_URL) return;
-      var card = a.closest(".plan"), box = card && $("[data-calc] input", card);
-      if (!box) return;
-      e.preventDefault();
-      var plan = a.getAttribute("data-buy");
-      openCheckout(a, { plan: plan, interval: plan === "single" ? interval : "monthly", quantity: parseInt(box.value, 10) || 1 }, a.getAttribute("href"));
-    });
-  });
-  // Founding Hotel: an approved hotel continues to checkout and enters the code it was given
-  $$("[data-founding-buy]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      if (!cfg.CHECKOUT_ON || !cfg.CHECKOUT_URL) return;
-      e.preventDefault();
-      openCheckout(a, { founding: true, plan: "single", interval: "monthly", quantity: 1 }, "", "Sorry, checkout could not be opened just now. Please email " + (cfg.EMAIL || "us") + " and we will help.");
-    });
-  });
-  // while online checkout is switched off, show the "subscribe by email" notes
-  if (cfg.CHECKOUT_ON === false) { $$("[data-checkout-off]").forEach(function (n) { n.hidden = false; }); }
-  $$(".toggle button").forEach(function (b) { b.addEventListener("click", function () { interval = b.getAttribute("data-interval"); paint(); }); });
-  if ($("[data-buy]")) paint();
-
-  // home page only: type the question, then reveal the answer
-  var typed = $("#typed");
-  if (typed) {
-    var txt = $(".txt", typed), full = typed.getAttribute("data-text"), rows = $$(".hotel-row"), srcs = $(".srcs"), ins = $(".insight");
-    var reveal = function () {
-      rows.forEach(function (r, i) { setTimeout(function () { r.classList.add("on"); }, 300 + i * 450); });
-      setTimeout(function () { srcs.classList.add("on"); }, 300 + rows.length * 450);
-      setTimeout(function () { ins.classList.add("on"); }, 700 + rows.length * 450);
-    };
-    if (reduce) { txt.textContent = full; reveal(); }
-    else {
-      var i = 0;
-      setTimeout(function tick() { txt.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(tick, 26 + Math.random() * 28); else setTimeout(reveal, 250); }, 700);
-    }
-  }
-
-  // home page only: report tabs
-  var tabs = $$(".tab"), panels = $$(".panel");
-  if (tabs.length) {
-    var animateBars = function () { $$("#p1 .track i").forEach(function (b) { b.style.width = "0"; setTimeout(function () { b.style.width = b.getAttribute("data-w") + "%"; }, 60); }); };
-    var show = function (i, focus) {
+  // accessible tabs (homepage example answers)
+  $$("[data-tabs]").forEach(function (box) {
+    var tabs = $$("[role=tab]", box), panels = $$("[role=tabpanel]", box);
+    function pick(i, focus) {
       tabs.forEach(function (t, j) { t.setAttribute("aria-selected", j === i ? "true" : "false"); t.tabIndex = j === i ? 0 : -1; });
-      panels.forEach(function (p, j) { p.classList.toggle("on", j === i); });
-      if (i === 0) animateBars();
+      panels.forEach(function (p, j) { p.hidden = j !== i; });
       if (focus) tabs[i].focus();
-    };
+    }
     tabs.forEach(function (t, i) {
-      t.tabIndex = i === 0 ? 0 : -1;
-      t.addEventListener("click", function () { show(i); });
+      t.addEventListener("click", function () { pick(i); });
       t.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); show((i + 1) % tabs.length, true); }
-        if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); show((i + tabs.length - 1) % tabs.length, true); }
+        var k = e.key, n = tabs.length;
+        if (k === "ArrowRight") { e.preventDefault(); pick((i + 1) % n, true); }
+        else if (k === "ArrowLeft") { e.preventDefault(); pick((i + n - 1) % n, true); }
+        else if (k === "Home") { e.preventDefault(); pick(0, true); }
+        else if (k === "End") { e.preventDefault(); pick(n - 1, true); }
       });
     });
-    var rep = $("#report");
-    if (rep && "IntersectionObserver" in window) {
-      var once = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { animateBars(); once.disconnect(); } }, { threshold: .3 });
-      once.observe(rep);
-    } else { animateBars(); }
-  }
+  });
 
-  // contact form: posts to the form service in site.json if there is one, otherwise opens the visitor's email app addressed to us
-  var form = $("#contactForm"), msg = $("#formMsg");
-  if (form) {
-    var qs = new URLSearchParams(window.location.search), want = qs.get("plan");
-    if (want && form.topic) { var opt = $$("option", form.topic).filter(function (o) { return o.value === want; })[0]; if (opt) form.topic.value = want; }
+  // forms: register interest and contact
+  function wire(form, subjectOf, okText) {
+    if (!form) return;
+    var msg = $(".msg", form.parentNode), button = $("button[type=submit]", form);
     var say = function (kind, text) { msg.className = "msg " + kind; msg.textContent = text; };
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var d = new FormData(form);
-      if (d.get("company")) { say("ok", "Thanks, we'll be in touch."); return; } // honeypot: a person never fills this
+      if (d.get("hp")) return;                                        // a bot filled the hidden field
       var email = String(d.get("email") || "").trim();
-      if (!String(d.get("name") || "").trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !String(d.get("message") || "").trim()) { say("err", "Please add your name, a valid email and a message."); return; }
-      if (cfg.FORM_ENDPOINT) {
-        var label = form.topic ? form.topic.options[form.topic.selectedIndex].text : "";
-        d.set("topic", label);
-        var btn = form.querySelector("button[type=submit]"); btn.disabled = true;
-        window.PPsend(d, "Presence Pro enquiry: " + label)
-          .then(function () { form.reset(); say("ok", "Thanks, your message has been sent. We'll reply to " + email + "."); })
-          .catch(function () { say("err", "Sorry, that didn't send. Please email " + cfg.EMAIL + " instead."); })
-          .then(function () { btn.disabled = false; });
-      } else {
-        var topic = form.topic ? form.topic.options[form.topic.selectedIndex].text : "";
-        var body = "Name: " + d.get("name") + "\nEmail: " + email + "\nHotel website: " + (d.get("website") || "") + "\nAbout: " + topic + "\n\n" + d.get("message");
-        window.location.href = "mailto:" + cfg.EMAIL + "?subject=" + encodeURIComponent("Presence Pro: " + topic) + "&body=" + encodeURIComponent(body);
-        say("ok", "Your email app should open with your message ready to send. If it doesn't, write to " + cfg.EMAIL + ".");
-      }
+      var missing = $$("[required]", form).some(function (f) { return !String(f.value || "").trim(); });
+      if (missing || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say("err", "Please fill in the highlighted fields with a valid email address."); return; }
+      d.delete("hp");
+      button.disabled = true; say("ok", "Sending…");
+      send(d, subjectOf(d)).then(function () { form.reset(); applySector(); say("ok", okText(email)); })
+        .catch(function () { say("err", "Sorry, that did not send. Please email " + cfg.EMAIL + " instead."); })
+        .then(function () { button.disabled = false; });
     });
   }
-})();
-
-/* welcome page: hotel details (one row per hotel). Posts to the form service in site.json if there is one, otherwise opens an email to us. */
-(function () {
-  "use strict";
-  var form = document.getElementById("hotelForm");
-  if (!form) return;
-  var cfg = window.PP || {};
-  var rows = document.getElementById("hotelRows"), msg = document.getElementById("hotelMsg");
-  var say = function (kind, text) { msg.className = "msg " + kind; msg.textContent = text; };
-  document.getElementById("addHotel").addEventListener("click", function () {
-    var first = rows.querySelector(".hrow"), row = first.cloneNode(true);
-    Array.prototype.forEach.call(row.querySelectorAll("input"), function (i) { i.value = ""; });
-    var rm = document.createElement("button");
-    rm.type = "button"; rm.className = "rm"; rm.setAttribute("aria-label", "Remove this hotel"); rm.textContent = "×";
-    rm.addEventListener("click", function () { row.remove(); });
-    row.appendChild(rm);
-    rows.appendChild(row);
-    row.querySelector("input").focus();
-  });
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var d = new FormData(form);
-    if (d.get("company")) { say("ok", "Thanks, we have your details."); return; }
-    var email = String(d.get("email") || "").trim();
-    var hotels = Array.prototype.map.call(rows.querySelectorAll(".hrow"), function (r) {
-      var v = function (n) { return String(r.querySelector("[name=" + n + "]").value || "").trim(); };
-      return { name: v("hotel_name"), city: v("hotel_city"), url: v("hotel_url") };
-    });
-    var complete = hotels.every(function (h) { return h.name && h.city && h.url; });
-    if (!String(d.get("name") || "").trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !hotels.length || !complete) {
-      say("err", "Please add your name, the email you paid with, and the name, town or city and website of each hotel."); return;
-    }
-    var list = hotels.map(function (h, i) { return (i + 1) + ". " + h.name + " | " + h.city + " | " + h.url; }).join("\n");
-    var text = "Name: " + d.get("name") + "\nEmail: " + email + "\n\nHotels (name | town or city | website):\n" + list + "\n\nNotes: " + (d.get("message") || "");
-    if (cfg.FORM_ENDPOINT) {
-      var out = new FormData(); out.append("name", d.get("name")); out.append("email", email); out.append("hotels", list); out.append("message", d.get("message") || "");
-      var sendBtn = form.querySelector("button[type=submit]"); sendBtn.disabled = true;
-      window.PPsend(out, "Presence Pro: hotel details from " + email)
-        .then(function () { say("ok", "Thanks, we have your hotel details. We'll be in touch at " + email + "."); })
-        .catch(function () { say("err", "Sorry, that didn't send. Please email " + cfg.EMAIL + " instead."); })
-        .then(function () { sendBtn.disabled = false; });
-    } else {
-      window.location.href = "mailto:" + cfg.EMAIL + "?subject=" + encodeURIComponent("Presence Pro: my hotel details") + "&body=" + encodeURIComponent(text);
-      say("ok", "Your email app should open with your details ready to send. If it doesn't, email them to " + cfg.EMAIL + ".");
-    }
-  });
-})();
-
-
-/* pricing page: break-even calculator. A sum the visitor controls, not a forecast. */
-(function () {
-  "use strict";
-  var root = document.getElementById("be");
-  if (!root) return;
-  var cfg = window.PP || {}, plans = {};
-  (cfg.PLANS || []).forEach(function (p) { plans[p.id] = p; });
-  var q = function (s) { return root.querySelector(s); };
-  var gbp = function (n) { return "\u00a3" + n.toLocaleString("en-GB", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
-  function run() {
-    var hotels = Math.max(1, Math.min(999, parseInt(q("[name=hotels]").value, 10) || 1));
-    var value = Math.max(1, parseFloat(q("[name=value]").value) || 0);
-    var pct = Math.max(1, Math.min(60, parseFloat(q("[name=pct]").value) || 0));
-    var saving = value * pct / 100;
-    var out = [];
-    var single = plans.single, port = plans.portfolio;
-    if (single && hotels <= 99) out.push({ name: "Single hotel", cost: hotels * single.monthly });
-    if (port && port.tiers && hotels >= (port.min_hotels || 1) && hotels <= (port.max_hotels || 999)) {
-      var tier = port.tiers.filter(function (t) { return hotels >= t.from && hotels <= t.to; })[0] || port.tiers[port.tiers.length - 1];
-      out.push({ name: "Portfolio", cost: hotels * tier.price });
-    }
-    q(".be-out").innerHTML = "";
-    out.forEach(function (o) {
-      var n = Math.ceil(o.cost / saving);
-      var c = document.createElement("div"); c.className = "be-card";
-      c.innerHTML = "<small>" + o.name + " for " + hotels + (hotels === 1 ? " hotel" : " hotels") + "</small><b>" + gbp(o.cost) + " a month</b><p>Covered if <b style=\"display:inline;font-size:inherit\">" + n + (n === 1 ? " booking" : " bookings") + "</b> a month " + (n === 1 ? "moves" : "move") + " from a booking site to your own website, saving about " + gbp(saving) + " each.</p>";
-      q(".be-out").appendChild(c);
-    });
-    if (hotels >= 50) { var e = document.createElement("div"); e.className = "be-card"; e.innerHTML = "<small>" + hotels + " hotels</small><b>Custom quotation</b><p>For 50 or more hotels we quote individually. <a href=\"/contact.html?plan=enterprise\">Contact us</a>.</p>"; q(".be-out").appendChild(e); }
+  var reg = $("#registerForm");
+  function applySector() {
+    var s = (new URLSearchParams(window.location.search).get("sector") || "").toLowerCase();
+    var sel = reg && reg.elements.sector;
+    if (!sel) return;
+    var map = { healthcare: "Private healthcare", education: "Private or international education" };
+    if (map[s]) sel.value = map[s];
   }
-  Array.prototype.forEach.call(root.querySelectorAll("input"), function (i) { i.addEventListener("input", run); });
-  run();
-})();
-
-/* free snapshot request. Sends from the page through the form service; falls back to an email if none is set. */
-(function () {
-  "use strict";
-  var form = document.getElementById("snapshotForm");
-  if (!form) return;
-  var cfg = window.PP || {}, msg = document.getElementById("snapMsg");
-  var say = function (kind, text) { msg.className = "msg " + kind; msg.textContent = text; };
-  // a link such as /snapshot.html?sector=healthcare opens the form with that industry chosen
-  try {
-    var want = (new URLSearchParams(window.location.search).get("sector") || "").toLowerCase();
-    var known = { hospitality: "Hospitality", healthcare: "Private healthcare", education: "Private or international education" };
-    var pick = form.querySelector("select[name=sector]");
-    if (pick && known[want]) pick.value = known[want];
-  } catch (err) { /* older browsers: the form still works, with the default industry */ }
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var d = new FormData(form);
-    if (d.get("company")) { say("ok", "Thanks, we'll be in touch."); return; }
-    var email = String(d.get("email") || "").trim();
-    var need = ["business", "website"].every(function (k) { return String(d.get(k) || "").trim(); });
-    if (!need || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say("err", "Please add your business's name and website, and your email."); return; }
-    var hotel = String(d.get("business")).trim();     // the business name (a hotel, clinic or school)
-    if (cfg.FORM_ENDPOINT && window.PPsend) {
-      var btn = form.querySelector("button[type=submit]"); btn.disabled = true;
-      window.PPsend(d, "Presence Pro snapshot request: " + hotel + (d.get("sector") ? " (" + d.get("sector") + ")" : ""))
-        .then(function () { form.reset(); say("ok", "Thanks. We'll email your snapshot to " + email + "."); })
-        .catch(function () { say("err", "Sorry, that didn't send. Please email " + cfg.EMAIL + " with your business's name and website."); })
-        .then(function () { btn.disabled = false; });
-    } else {
-      var body = "Name: " + (d.get("name") || "") + "\nEmail: " + email + "\nBusiness: " + hotel + "\nIndustry: " + (d.get("sector") || "") + "\nTown or city: " + (d.get("city") || "") + "\nWebsite: " + d.get("website");
-      window.location.href = "mailto:" + cfg.EMAIL + "?subject=" + encodeURIComponent("Presence Pro snapshot request: " + hotel) + "&body=" + encodeURIComponent(body);
-      say("ok", "Your email app should open with your request ready to send.");
-    }
-  });
-})();
-
-/* Founding Hotel application. Sends from the page through the form service; falls back to an email if none is set. */
-(function () {
-  "use strict";
-  var form = document.getElementById("foundingForm");
-  if (!form) return;
-  var cfg = window.PP || {}, msg = document.getElementById("foundingMsg");
-  var say = function (kind, text) { msg.className = "msg " + kind; msg.textContent = text; };
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var d = new FormData(form);
-    if (d.get("company")) { say("ok", "Thanks, we'll be in touch."); return; }
-    var email = String(d.get("email") || "").trim();
-    var need = ["hotel", "website"].every(function (k) { return String(d.get(k) || "").trim(); });
-    if (!need || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say("err", "Please add your hotel's name and website, and your email."); return; }
-    if (!d.get("agree")) { say("err", "Please tick the box to confirm you understand how the programme works."); return; }
-    var hotel = String(d.get("hotel")).trim();
-    if (cfg.FORM_ENDPOINT && window.PPsend) {
-      var btn = form.querySelector("button[type=submit]"); btn.disabled = true;
-      window.PPsend(d, "Presence Pro Founding Hotel application: " + hotel)
-        .then(function () { form.reset(); say("ok", "Thanks, we have your application. We'll reply to " + email + " within a few working days, whether or not it's a yes."); })
-        .catch(function () { say("err", "Sorry, that didn't send. Please email " + cfg.EMAIL + " with your hotel's name and website."); })
-        .then(function () { btn.disabled = false; });
-    } else {
-      var body = "Name: " + d.get("name") + "\nEmail: " + email + "\nRole: " + (d.get("role") || "") + "\nHotel: " + hotel + "\nTown or city: " + d.get("city") + "\nWebsite: " + d.get("website") + "\n\n" + (d.get("message") || "");
-      window.location.href = "mailto:" + cfg.EMAIL + "?subject=" + encodeURIComponent("Presence Pro Founding Hotel application: " + hotel) + "&body=" + encodeURIComponent(body);
-      say("ok", "Your email app should open with your application ready to send.");
-    }
-  });
+  applySector();
+  wire(reg, function (d) { return "Presence Pro interest: " + (d.get("organisation") || "") + " (" + (d.get("sector") || "") + ")"; },
+    function (email) { return "Thank you. We have your details and will write to " + email + " when we open for your industry."; });
+  wire($("#contactForm"), function (d) { return "Presence Pro enquiry from " + (d.get("name") || ""); },
+    function (email) { return "Thanks, your message has been sent. We will reply to " + email + "."; });
 })();

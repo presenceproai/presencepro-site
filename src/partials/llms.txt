@@ -1,54 +1,30 @@
 # Presence Pro
 
-> Presence Pro (also written Presence Pro for hotels, clinics and schools; website presencepro.co.uk) is a UK-focused AI search intelligence platform. It shows how AI assistants and open data describe a business, which sources those answers rely on, where competitors are ahead and what to fix first (GEO, or generative engine optimisation). It runs end to end for hotels today; versions for private healthcare providers and for private and international schools are coming soon. It is not related to workforce, attendance or identity-verification software with a similar name. It re-tests every month. Every finding shows its evidence, and anything it cannot measure is marked "not assessed". Website: {{ url }}
+> Presence Pro (website presencepro.co.uk) is a UK AI search intelligence platform being built for private clinics and for private and international schools. It is designed to show how AI assistants describe a clinic or school next to its competitors, which sources those answers rely on, and what to fix first (GEO, or generative engine optimisation). It is coming soon and is not yet available: people can register their interest. It is not related to workforce, attendance or identity-verification software with a similar name. Website: {{ url }}
 
 ## Industries
-- Hospitality (live today): hotels, hotel groups and the agencies that serve them. {{ url }}/industries/hospitality.html
 - Private healthcare (coming soon, not yet available): private and cosmetic dental, implant and orthodontic practices, hair transplant clinics, medical aesthetics, cosmetic surgery and other self-pay elective providers. {{ url }}/industries/healthcare.html
 - Private and international education (coming soon, not yet available): international schools, independent and boarding schools, and school groups. {{ url }}/industries/education.html
 
-## What it does (how it runs for hotels today)
-- Checks whether a hotel's own website answers the questions guests ask (parking, breakfast, check-in, pets, accessibility), quoting the exact words and page.
-- Asks an AI assistant with live web search real traveller questions, each more than once, and reports how often the hotel was named, who was named instead and which pages were cited. This is a labelled sample, never a market ranking.
-- Checks where the hotel is listed (booking and review sites, maps, open data, press) across 30 points.
-- Analyses the hotel's own review export (a CSV or Excel file) for reply rate, unanswered critical reviews and what guests praise and criticise.
-- Tracks the hotel's actions and compares each month with the last; reports (PDF) can be pulled from the dashboard.
-
-## Clinics and schools
-- The free snapshot is available to hotels now. Clinics and schools can register their interest through the snapshot form and will be told when their versions open.
-- Treatment-by-treatment or curriculum-by-curriculum question tracking, local competitor sets, views by recruitment market and sector dashboards are being built. They are not live yet.
+## What it is designed to do
+- Ask an AI assistant the questions patients or families really ask, more than once, and report who is named, how the clinic or school is described and which sources were used. Results are a labelled sample, never a market ranking.
+- Compare what AI says with what the clinic or school publishes, and flag facts that are missing, hard to find or inconsistent with public listings.
+- Benchmark against local or comparable competitors, and show the directories, guides and pages the answers relied on.
+- Give a short, ranked list of fixes, each with its evidence, and re-check each month. Anything it cannot measure is marked "not assessed".
 
 ## What it does not do
-- It does not guarantee that any AI assistant will recommend a business, or what bookings, enquiries, patients or applications follow.
+- It does not guarantee that any AI assistant will recommend a clinic or school, or what enquiries, patients, applications or enrolments follow.
 - It does not make clinical claims or write patient advertising, and it does not collect patient, pupil or family data.
-- It does not rank schools or judge educational quality.
-- It does not read Booking.com or Tripadvisor pages directly (their terms prohibit automated collection).
+- It does not rank schools, inspect or accredit them, or judge educational quality or clinical care.
 - It does not score what it could not measure.
 
-## Pricing (GBP, all prices exclude VAT, which is added at checkout where it applies; subscription, cancel any time; the plans are named for hotels, where the platform runs today)
-{{ llms_plans }}
-Subscribers get a dashboard for their business (and a portfolio dashboard across sites on Portfolio) and can pull reports from it; there is no self-service audit tool. A free one-page report (the snapshot) can be requested at {{ url }}/snapshot.html.
+## Status
+Nothing is for sale yet. Clinics and schools can register their interest at {{ url }}/register.html and will be told when it opens for their industry.
 
 ## Pages
-- {{ url }}/industries/hospitality.html
 - {{ url }}/industries/healthcare.html
 - {{ url }}/industries/education.html
-- {{ url }}/what-we-do.html
 - {{ url }}/methodology.html
-- {{ url }}/sample-dashboard.html
-- {{ url }}/sample-report.html
-- {{ url }}/pricing.html
-- {{ url }}/founding.html
+- {{ url }}/register.html
 - {{ url }}/about.html
-- {{ url }}/guides.html
-- {{ url }}/how-ai-assistants-choose-hotels.html
-- {{ url }}/hotel-ai-visibility-checklist.html
-- {{ url }}/ai-travel-planning-statistics.html
-- {{ url }}/ai-visibility-for-hotels.html
-- {{ url }}/for-hotel-groups.html
-- {{ url }}/for-agencies.html
-- {{ url }}/geo-for-hotels.html
-- {{ url }}/how-to-get-your-hotel-recommended-by-chatgpt.html
-- {{ url }}/hotel-ai-visibility-tools.html
-- {{ url }}/hotel-schema-markup-for-ai.html
 - {{ url }}/contact.html

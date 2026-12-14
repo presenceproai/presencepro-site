@@ -7,7 +7,7 @@
 <meta name="description" content="{{ description }}">
 <link rel="canonical" href="{{ canonical }}">
 {{ robots_meta }}
-<meta name="theme-color" content="#14213a">
+<meta name="theme-color" content="#1d7f86">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Presence Pro">
 <meta property="og:locale" content="en_GB">
@@ -20,41 +20,34 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/pages.css">
-<link rel="stylesheet" href="/theme.css">
-<link rel="stylesheet" href="/extras.css">
+<link rel="stylesheet" href="/site.css">
 {{ page_css }}
 </head>
 <body class="{{ body_class }}">
+<script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
-  <a class="promo" href="/founding.html"><span class="pl"><b>Early-joiner offer</b> &middot; the full platform for <b>{{ price_founding }}/month</b> for your first {{ founding_months }} months</span><span class="ps"><b>{{ price_founding }}/month</b> for your first year</span><u>Claim it &rarr;</u></a>
   <div class="wrap">
     <a class="logo" href="/" aria-label="Presence Pro home">
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#121a30"/><circle cx="16" cy="17" r="3.4" fill="#e0b567"/><path d="M9.6 17a6.4 6.4 0 0 1 12.8 0M5.8 17a10.2 10.2 0 0 1 20.4 0" stroke="#e0b567" stroke-width="1.7" stroke-linecap="round" opacity=".75"/><path d="M13 24.5h6" stroke="#38d6a0" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <img src="/favicon.svg" width="34" height="34" alt="">
       <span>Presence <b>Pro</b></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="links">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
     </button>
     <nav class="links" id="links" aria-label="Main">
-      <a href="/what-we-do.html"{{ cur_what }}>What we do</a>
+      <a href="/methodology.html"{{ cur_how }}>How it works</a>
       <div class="dd">
-        <button type="button" class="dd-b" aria-haspopup="true"{{ cur_industries }}>Industries<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <button type="button" class="dd-b" aria-haspopup="true" aria-expanded="false"{{ cur_industries }}>Industries<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
         <div class="dd-m">
-          <a href="/industries/hospitality.html">Hospitality</a>
-          <a href="/industries/healthcare.html">Private Healthcare</a>
-          <a href="/industries/education.html">Private &amp; International Education</a>
+          <a class="h" href="/industries/healthcare.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg></i><span>Private Healthcare<small>Clinics and treatment providers</small></span></a>
+          <a class="e" href="/industries/education.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5M22 10v6"/></svg></i><span>Private &amp; International Education<small>Independent and international schools</small></span></a>
         </div>
       </div>
-      <a href="/sample-dashboard.html"{{ cur_sample }}>Sample dashboard</a>
-      <a href="/guides.html"{{ cur_guides }}>Guides</a>
-      <a href="/pricing.html"{{ cur_pricing }}>Pricing</a>
       <a href="/about.html"{{ cur_about }}>About</a>
       <a href="/contact.html"{{ cur_contact }}>Contact</a>
-      <a class="btn gold sm" href="/snapshot.html">Free snapshot</a>
+      <a class="btn primary sm" href="/register.html">Register interest</a>
     </nav>
   </div>
 </header>
@@ -67,25 +60,22 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="logo" href="/"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#121a30"/><circle cx="16" cy="17" r="3.4" fill="#e0b567"/><path d="M9.6 17a6.4 6.4 0 0 1 12.8 0M5.8 17a10.2 10.2 0 0 1 20.4 0" stroke="#e0b567" stroke-width="1.7" stroke-linecap="round" opacity=".75"/></svg><span>Presence <b>Pro</b></span></a>
-        <p>AI search intelligence for hotels, private clinics and schools.</p>
+        <a class="logo" href="/"><img src="/favicon.svg" width="34" height="34" alt=""><span>Presence <b>Pro</b></span></a>
+        <p>AI search intelligence for private clinics and schools. Be found. Be recommended. Be chosen.</p>
       </div>
-      <nav aria-label="Product"><h2 class="fh">Product</h2><a href="/what-we-do.html">What we do</a><a href="/methodology.html">Methodology</a><a href="/sample-dashboard.html">Sample dashboard</a><a href="/sample-report.html">Sample report</a><a href="/pricing.html">Pricing</a><a href="/guides.html">Guides</a><a href="/snapshot.html">Free snapshot</a></nav>
-      <nav aria-label="Industries"><h2 class="fh">Industries</h2><a href="/industries/hospitality.html">Hospitality</a><a class="fsub" href="/ai-visibility-for-hotels.html">For hotels</a><a class="fsub" href="/for-hotel-groups.html">For hotel groups</a><a class="fsub" href="/for-agencies.html">For agencies</a><a class="fsub" href="/geo-for-hotels.html">GEO for hotels</a><a href="/industries/healthcare.html">Private Healthcare</a><a href="/industries/education.html">Private &amp; International Education</a></nav>
-      <nav aria-label="Company"><h2 class="fh">Company</h2><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="mailto:{{ contact.email }}">{{ contact.email }}</a>{{ portal_link }}</nav>
-      <nav aria-label="Legal"><h2 class="fh">Legal</h2><a href="/terms.html">Terms of service</a><a href="/privacy.html">Privacy and cookies</a></nav>
+      <nav aria-label="Industries"><h2 class="fh">Industries</h2><a href="/industries/healthcare.html">Private Healthcare</a><a href="/industries/education.html">Private &amp; International Education</a></nav>
+      <nav aria-label="Company"><h2 class="fh">Company</h2><a href="/methodology.html">How it works</a><a href="/about.html">About</a><a href="/register.html">Register interest</a><a href="/contact.html">Contact</a><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></nav>
+      <nav aria-label="Legal"><h2 class="fh">Legal</h2><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></nav>
     </div>
     <div class="foot-small">
-      <span>&copy; {{ year }} Presence Pro. Photography: Unsplash.</span>
+      <span>&copy; {{ year }} Presence Pro</span>
       <span>{{ business }}</span>
     </div>
   </div>
 </footer>
 
 <script src="/config.js"></script>
-<script src="/site.js"></script>
-<script src="/chat.js" defer></script>
-<script src="/motion.js" defer></script>
+<script src="/site.js" defer></script>
 {{ page_js }}
 {{ analytics_snippet }}
 </body>
