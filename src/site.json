@@ -34,8 +34,9 @@
         "monthly": "price_1UYlBc2WcAnvpfpqPKC26Kj9"
       }
     },
-    "checkout": true
+    "checkout": false
   },
+  "chat_live": false,
   "plans": [
     {
       "id": "single",

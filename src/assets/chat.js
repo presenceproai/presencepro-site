@@ -59,7 +59,7 @@
     input = el("input"); input.type = "text"; input.maxLength = 600; input.placeholder = "Type your question"; input.setAttribute("aria-label", "Your question"); input.autocomplete = "off";
     send = el("button", "", "Send"); send.type = "submit";
     form.appendChild(input); form.appendChild(send);
-    var foot = el("div", "chat-foot"); foot.innerHTML = 'AI assistant, so check anything important with us. Messages go to an AI service to write a reply and are not stored by us. <a href="/privacy.html">Privacy</a>' + (cfg.EMAIL ? ' &middot; <a href="mailto:' + cfg.EMAIL + '">Email a person</a>' : "");
+    var foot = el("div", "chat-foot"); foot.innerHTML = (cfg.CHAT_ON === false ? 'Common questions are answered here. For anything else, email us. ' : 'AI assistant, so check anything important with us. Messages go to an AI service to write a reply and are not stored by us. ') + '<a href="/privacy.html">Privacy</a>' + (cfg.EMAIL ? ' &middot; <a href="mailto:' + cfg.EMAIL + '">Email a person</a>' : "");
     [top, log, quick, form, foot].forEach(function (n) { panel.appendChild(n); });
     document.body.appendChild(fab); document.body.appendChild(panel);
 
@@ -69,7 +69,7 @@
   }
   function open() {
     panel.classList.add("open"); fab.style.display = "none";
-    if (!opened) { opened = true; add("bot", "Hello. I'm the Presence Pro assistant, an AI. I can explain what we do, how the dashboard works and what the plans include. What would you like to know?"); }
+    if (!opened) { opened = true; add("bot", cfg.CHAT_ON === false ? "Hello. Pick a common question below, or email us and a person will reply." : "Hello. I'm the Presence Pro assistant, an AI. I can explain what we do, how the dashboard works and what the plans include. What would you like to know?"); }
     setTimeout(function () { input.focus(); }, 50);
   }
   function shut() { panel.classList.remove("open"); fab.style.display = ""; fab.focus(); }
@@ -77,6 +77,11 @@
   function ask(text) {
     text = (text || "").trim(); if (!text || busy) return;
     input.value = ""; add("me", text); history.push({ role: "user", content: text });
+    if (cfg.CHAT_ON === false) {   // the live assistant is switched off: answer at once instead of waiting on a server that is not there
+      history.pop();
+      add("bot", "I can only answer the common questions above right now." + (cfg.EMAIL ? " For anything else please email " + cfg.EMAIL + " and a person will reply." : ""));
+      log.scrollTop = log.scrollHeight; return;
+    }
     busy = true; send.disabled = true;
     var wait = add("bot", ""); wait.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
     var slow = setTimeout(function () { wait.textContent = "One moment. The assistant is waking up, which can take up to a minute the first time."; }, 6000);

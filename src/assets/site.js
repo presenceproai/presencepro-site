@@ -112,6 +112,8 @@
       openCheckout(a, { founding: true, plan: "single", interval: "monthly", quantity: 1 }, "", "Sorry, checkout could not be opened just now. Please email " + (cfg.EMAIL || "us") + " and we will help.");
     });
   });
+  // while online checkout is switched off, show the "subscribe by email" notes
+  if (cfg.CHECKOUT_ON === false) { $$("[data-checkout-off]").forEach(function (n) { n.hidden = false; }); }
   $$(".toggle button").forEach(function (b) { b.addEventListener("click", function () { interval = b.getAttribute("data-interval"); paint(); }); });
   if ($("[data-buy]")) paint();
 

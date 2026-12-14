@@ -56,3 +56,6 @@ body { padding-top: var(--promo); }
 .dd-b[aria-current] { color: var(--ink); box-shadow: 0 2px 0 var(--gold); }
 .foot-grid a.fsub { padding-left: 14px; font-size: .92rem; opacity: .85; position: relative; }
 .foot-grid a.fsub::before { content: ""; position: absolute; left: 2px; top: .72em; width: 6px; height: 1px; background: rgba(255,255,255,.45); }
+
+/* footer column titles are level-2 headings (they follow the page content) but keep the small label look */
+footer .foot-grid h2.fh { margin: 0 0 6px; font: 600 .76rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
